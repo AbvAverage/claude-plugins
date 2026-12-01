@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tailscale": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/start-connector.mjs"],
+      "env": {
+        "TAILSCALE_OAUTH_CLIENT_ID": "${TAILSCALE_OAUTH_CLIENT_ID:-}",
+        "TAILSCALE_OAUTH_CLIENT_SECRET": "${TAILSCALE_OAUTH_CLIENT_SECRET:-}",
+        "TAILSCALE_API_KEY": "${TAILSCALE_API_KEY:-}"
+      }
+    }
+  }
+}
