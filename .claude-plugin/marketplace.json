@@ -12,7 +12,7 @@
       "name": "tailscale",
       "source": "./plugins/tailscale",
       "description": "Check, fix, use and manage your Tailscale tailnet: device status, setup and troubleshooting, phone-to-laptop remote access (SSH, home devices, Taildrop), and confirm-first tailnet admin.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "category": "networking",
       "keywords": ["tailscale", "vpn", "tailnet", "ssh", "subnet-router", "taildrop"]
     }

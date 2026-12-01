@@ -82,23 +82,23 @@ Generate it and copy the **Client ID** and **Client secret**. The secret is show
 Then fully quit Claude and reopen it. Closing the window isn't enough: quit from the tray icon,
 or run `Stop-Process -Name Claude -Force`.
 
-**Phone, in Horus** (Termux is the same, with `pkg install nano` instead):
+**Phone, in Horus:** Horus runs Claude Code as a **different user** than its Bare terminal, with
+its own home folder (`/home/harness_claude`). A file saved from the Bare terminal lands in *your*
+home, where the plugin never looks. So save it from **inside Claude Code**:
 
-```sh
-apk add nano
-nano ~/.tailscale-plugin.env
-```
+1. Open a Claude Code session from the Horus home screen.
+2. Type `!` to switch to shell mode, then paste this one line with your two values filled in:
+   ```sh
+   printf 'TAILSCALE_OAUTH_CLIENT_ID=<client id>\nTAILSCALE_OAUTH_CLIENT_SECRET=<client secret>\n' > ~/.tailscale-plugin.env && chmod 600 ~/.tailscale-plugin.env && awk -F= '{print $1, length($2)}' ~/.tailscale-plugin.env
+   ```
+3. It should print `TAILSCALE_OAUTH_CLIENT_ID 17` and `TAILSCALE_OAUTH_CLIENT_SECRET 64`.
+4. Restart Claude Code (`/exit`, then "Open Claude Code again") so the connector rereads it.
 
-Put these two lines in the file, then save (Ctrl+O, Enter, Ctrl+X):
+The secret ends up in that Claude Code session's history this way. If that bothers you, delete
+the OAuth client afterwards and make a new one.
 
-```
-TAILSCALE_OAUTH_CLIENT_ID=<client id>
-TAILSCALE_OAUTH_CLIENT_SECRET=<client secret>
-```
-
-```sh
-chmod 600 ~/.tailscale-plugin.env
-```
+**Phone, in Termux:** Claude Code and the shell are the same user there, so run the same line in
+the normal Termux shell (or create the file with `pkg install nano` and `nano ~/.tailscale-plugin.env`).
 
 The same file also works on Windows, at `C:\Users\<you>\.tailscale-plugin.env`. Environment
 variables win if both are set.

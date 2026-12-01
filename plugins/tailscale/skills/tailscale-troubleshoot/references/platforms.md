@@ -58,6 +58,11 @@ firewall says. It has to listen on `0.0.0.0` or on the laptop's 100.x address.
 Neither runs its own Tailscale. Both ride the **Android app's VPN**, so the Android app must be
 connected for anything in Horus or Termux to reach the tailnet.
 
+**Horus has two users:** the Bare terminal runs as the user's own account, but Claude Code sessions
+run as `harness_claude` with home `/home/harness_claude`. Anything Claude Code must read from `~`
+(like `~/.tailscale-plugin.env`) has to be written from inside Claude Code (`!` shell mode). Also,
+`claude` isn't on the Bare terminal's PATH: Claude Code is started from the Horus home screen.
+
 **Tools for testing**
 ```sh
 # Horus (Alpine)

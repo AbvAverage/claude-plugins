@@ -54,16 +54,18 @@ The plugin reads these saved settings directly, but the connector only rereads t
 restarts. Fully quit the Claude desktop app (closing the window isn't enough: quit from the tray
 icon, or run `Stop-Process -Name Claude -Force`), or restart Claude Code, then reopen.
 
-**Horus (Alpine):** create a private file in the home folder. Use an editor rather than `echo` so
-the secret doesn't land in shell history.
+**Horus (Alpine):** Horus runs Claude Code as a different user (`harness_claude`, home
+`/home/harness_claude`) than its Bare terminal (the user's own account). The file must be in
+**Claude Code's** home, so write it from inside a Claude Code session in `!` shell mode:
 ```sh
-apk add nano
-nano ~/.tailscale-plugin.env
-#   TAILSCALE_OAUTH_CLIENT_ID=<client id>
-#   TAILSCALE_OAUTH_CLIENT_SECRET=<client secret>
-chmod 600 ~/.tailscale-plugin.env
+printf 'TAILSCALE_OAUTH_CLIENT_ID=<client id>\nTAILSCALE_OAUTH_CLIENT_SECRET=<client secret>\n' > ~/.tailscale-plugin.env && chmod 600 ~/.tailscale-plugin.env && awk -F= '{print $1, length($2)}' ~/.tailscale-plugin.env
 ```
-**Termux:** same steps with `pkg install nano`. Termux has its own home folder, separate from Horus.
+Expected output: ID 17 characters, secret 64. Then restart Claude Code (`/exit`, "Open Claude Code
+again"). The secret will be in that session's transcript; mention that, and that rotating the OAuth
+client fixes it if they care. A file written from the Bare terminal (`/home/<user>`) is NOT seen.
+
+**Termux:** Claude Code runs as the Termux user, so the same line in the normal Termux shell works
+(or `pkg install nano` and edit `~/.tailscale-plugin.env`). Termux and Horus don't share files.
 
 ## 4. Node.js 20.11 or newer (the connector runs on it)
 
@@ -86,6 +88,7 @@ can take ~30 s.
 | Tag error when creating the client | Step 1 missing: `tag:claude` must exist in `tagOwners` |
 | fetch failed / ENOTFOUND / proxy 403 | No internet path to api.tailscale.com from this session. Use Claude Code on the laptop or in Horus |
 | Could not start npx | Install Node.js (step 4) |
+| Horus: "no credentials" though the file exists | It's in the Bare terminal user's home. Write it from inside Claude Code with `!` shell mode (step 3); the launcher log shows which home it searched |
 
 **Launcher log:** every start writes where each credential was found (never the values) to
 `tailscale-plugin-launcher.log` in the temp folder. Windows: `notepad $env:TEMP\tailscale-plugin-launcher.log`.
