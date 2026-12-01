@@ -50,7 +50,9 @@ Use either method; environment variables win if both are set.
 [Environment]::SetEnvironmentVariable('TAILSCALE_OAUTH_CLIENT_ID', '<client id>', 'User')
 [Environment]::SetEnvironmentVariable('TAILSCALE_OAUTH_CLIENT_SECRET', '<client secret>', 'User')
 ```
-Then fully quit and reopen the Claude desktop app (quit from the tray icon too) or Claude Code / the terminal.
+The plugin reads these saved settings directly, but the connector only rereads them when it
+restarts. Fully quit the Claude desktop app (closing the window isn't enough: quit from the tray
+icon, or run `Stop-Process -Name Claude -Force`), or restart Claude Code, then reopen.
 
 **Horus (Alpine):** create a private file in the home folder. Use an editor rather than `echo` so
 the secret doesn't land in shell history.
@@ -84,6 +86,11 @@ can take ~30 s.
 | Tag error when creating the client | Step 1 missing: `tag:claude` must exist in `tagOwners` |
 | fetch failed / ENOTFOUND / proxy 403 | No internet path to api.tailscale.com from this session. Use Claude Code on the laptop or in Horus |
 | Could not start npx | Install Node.js (step 4) |
+
+**Launcher log:** every start writes where each credential was found (never the values) to
+`tailscale-plugin-launcher.log` in the temp folder. Windows: `notepad $env:TEMP\tailscale-plugin-launcher.log`.
+Horus/Termux: `cat ${TMPDIR:-/tmp}/tailscale-plugin-launcher.log`. Ask the user to paste it when the
+connector says no credentials were found.
 
 ## Optional knobs (environment variable or a line in `~/.tailscale-plugin.env`)
 

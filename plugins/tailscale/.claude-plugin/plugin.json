@@ -1,6 +1,6 @@
 {
   "name": "tailscale",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Check, fix, use and manage your Tailscale tailnet from Claude: device status, setup and troubleshooting, phone-to-laptop remote access (SSH, home devices, Taildrop), and confirm-first tailnet admin.",
   "author": {
     "name": "Chris"

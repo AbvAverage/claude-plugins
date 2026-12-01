@@ -79,7 +79,8 @@ Generate it and copy the **Client ID** and **Client secret**. The secret is show
 [Environment]::SetEnvironmentVariable('TAILSCALE_OAUTH_CLIENT_SECRET', '<client secret>', 'User')
 ```
 
-Fully quit and reopen Claude afterwards.
+Then fully quit Claude and reopen it. Closing the window isn't enough: quit from the tray icon,
+or run `Stop-Process -Name Claude -Force`.
 
 **Phone, in Horus** (Termux is the same, with `pkg install nano` instead):
 
@@ -146,3 +147,7 @@ Set these as environment variables, or as extra lines in `~/.tailscale-plugin.en
 Ask Claude "the tailscale connector isn't working". The troubleshooting skill has an error → fix
 table. The usual causes are credentials not saved on that device, Claude not restarted after
 saving them, a missing permission on the OAuth client, or Node.js not installed.
+
+Every start writes a short log showing where each credential was found (never the values):
+- Windows: `notepad $env:TEMP\tailscale-plugin-launcher.log`
+- Horus/Termux: `cat ${TMPDIR:-/tmp}/tailscale-plugin-launcher.log`
